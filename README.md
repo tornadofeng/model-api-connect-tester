@@ -1,133 +1,58 @@
 # Model API Connect Tester
 
-A lightweight local tool for testing connectivity to multiple LLM providers from one interface.
+一个用于测试多家大模型 API 连通性的本地工具。
 
-This project provides a React + Vite frontend and an Express proxy server. Developers can quickly verify whether an API key, base URL, and model name are valid, and inspect request/response details for debugging.
+这个项目由 React + Vite 前端和 Express 本地代理服务组成，开发者可以在一个页面里快速验证不同厂商的 API Key、Base URL 和模型名称是否可用，并查看请求与响应调试信息，方便排查接入问题。
 
-## Features
-
-- Test API connectivity for multiple model vendors in one page
-- Support custom `Base URL` for proxy endpoints or private deployments
-- Support single test and batch test
-- Show connection status, latency, and response messages
-- Display a short list of available models when supported by the vendor API
-- Show debug details including request, response, headers, and errors
-- Mask API keys in debug output to reduce accidental exposure
-- Built-in dark mode toggle
-
-## Supported Vendors
-
-- OpenAI
-- Anthropic Claude
-- Google Gemini
-- DeepSeek
-- Zhipu ChatGLM
-- Baidu Wenxin
-- Alibaba Tongyi
-- Moonshot Kimi
-- MiniMax
-
-## Tech Stack
-
-- React 18
-- Vite 6
-- TypeScript
-- Tailwind CSS
-- Express
-
-## Project Structure
+## 项目结构
 
 ```text
 .
-├─ src/                  # Frontend source code
-│  ├─ components/        # UI components
-│  ├─ config/            # Vendor configuration
-│  ├─ hooks/             # Frontend business hooks
-│  └─ lib/               # Utility functions
-├─ server/               # Local proxy server
-├─ index.html            # Vite entry
-├─ package.json          # Project scripts and dependencies
+├─ src/                  # 前端源码
+│  ├─ components/        # UI 组件
+│  ├─ config/            # 厂商配置
+│  ├─ hooks/             # 前端业务 Hook
+│  └─ lib/               # 工具函数
+├─ server/               # 本地代理服务
+├─ index.html            # Vite 入口文件
+├─ package.json          # 项目脚本与依赖
 └─ README.md
 ```
 
-## Getting Started
+## 快速开始
 
-### Requirements
+### 环境要求
 
-- Node.js 18 or later recommended
+- 推荐 Node.js 18 及以上
 - npm
 
-### Install Dependencies
+### 安装依赖
 
 ```bash
 npm install
 ```
 
-### Start in Development Mode
+### 启动开发环境
 
 ```bash
 npm run dev
 ```
 
-This command starts:
+该命令会同时启动：
 
-- Vite frontend dev server
-- Express backend test server
+- Vite 前端开发服务
+- Express 本地测试服务
 
-By default, the backend runs on:
+默认情况下，本地后端服务运行在：
 
 ```text
 http://localhost:3721
 ```
 
-### Build for Production
+## 使用说明
 
-```bash
-npm run build
-```
-
-### Preview Frontend Build
-
-```bash
-npm run preview
-```
-
-## How It Works
-
-1. Enter the API key for a vendor.
-2. Optionally adjust the model name.
-3. Expand and edit the `Base URL` if you use a proxy or private endpoint.
-4. Click `Test Connection` for a single vendor, or test all configured vendors.
-5. Review status, latency, returned message, and debug details.
-
-## Request Flow
-
-- The frontend sends a request to the local backend endpoint: `/api/test-connection`
-- The backend forwards the request to the target vendor API
-- The backend returns normalized test results to the frontend
-- Debug information is shown in the UI, with API keys masked before display
-
-## Security Notes
-
-- API keys are entered locally in the browser UI
-- Debug output masks `Authorization` and `x-api-key` values
-- This project is intended for local development and troubleshooting
-- Do not deploy this tool to a public environment without additional authentication and security hardening
-
-## Available Scripts
-
-- `npm run dev`: start frontend and backend in development mode
-- `npm run dev:client`: start only the Vite frontend
-- `npm run dev:server`: start only the Express backend
-- `npm run build`: build the frontend project
-- `npm run preview`: preview the built frontend
-
-## Notes
-
-- Some vendors support model listing, while others mainly validate connectivity through a test request
-- Custom `Base URL` is useful for API gateways, reverse proxies, and compatible private deployments
-- The repository ignores local cache, dependency, environment, and build output files through `.gitignore`
-
-## License
-
-No license has been added yet. If you plan to open source this project, consider adding a `LICENSE` file.
+1. 在对应厂商卡片中输入 API Key。
+2. 按需修改模型名称。
+3. 如果你使用代理地址或私有化接口，可以展开并修改 `Base URL`。
+4. 点击“测试连接”测试单个厂商，或使用顶部批量测试功能。
+5. 查看测试状态、响应耗时、返回信息和调试详情。
